@@ -13,6 +13,7 @@
 | [`mise`](mise) | [mise](https://mise.jdx.dev) |
 | [`pritunl-client`](pritunl-client) | [pritunl-client](https://client.pritunl.com) |
 | [`pwm`](pwm) | [pwm](https://git.krosf.com/krosf/pwm) |
+| [`starship`](starship) | [starship](https://starship.rs) |
 | [`tmp`](tmp) | Temporary workspaces |
 | [`zoxide`](zoxide) | [zoxide](https://github.com/ajeetdsouza/zoxide) |
 
