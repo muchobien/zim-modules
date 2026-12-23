@@ -10,7 +10,9 @@
   [[ -x $command ]] || return 1
 
   local compfile=$1/functions/_lyra
-  if [[ ! -e $compfile || $compfile -ot $command ]]; then
-    $command completion zsh >| $compfile
+  if [[ ! -e $compfile || $compfile -ot $command || $(<$compfile) != *$'\n'"# ${command}" ]]; then
+    local script
+    script=$($command completion zsh) || return 1
+    print -rl -- $script "# ${command}" >| $compfile
   fi
 } ${0:h}

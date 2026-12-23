@@ -15,22 +15,20 @@
 
   local -a init_args
   zstyle -a ':zim:atuin' init-args init_args
-  # First line of the init file, so changing init-args generates it again.
-  local header="# atuin init zsh ${init_args}"
+  # First line of the init file, so changing atuin's path or init-args generates it
+  # again. The path matters because a new binary can have an older mtime.
+  local header="# ${command} init zsh ${init_args}"
 
   # Generated again when atuin, this file or init-args change.
   local initfile=$1/atuin-init.zsh
-  if [[ ! -e $initfile || $initfile -ot $command || $initfile -ot $1/init.zsh ]] \
+  local compfile=$1/functions/_atuin
+  if [[ ! -e $initfile || ! -e $compfile || $initfile -ot $command || $initfile -ot $1/init.zsh ]] \
       || [[ $(<$initfile) != ${header}$'\n'* ]]; then
     local script
     script=$($command init zsh $init_args) || return 1
+    $command gen-completions --shell zsh >| $compfile
     print -rl -- $header $script >| $initfile
     zcompile -UR $initfile
-  fi
-
-  local compfile=$1/functions/_atuin
-  if [[ ! -e $compfile || $compfile -ot $command ]]; then
-    $command gen-completions --shell zsh >| $compfile
   fi
 
   source $initfile

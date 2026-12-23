@@ -19,4 +19,4 @@ Installed through mise or asdf works too, even when only their shims are on
 `PATH`: the module finds the real binary with `mise which` / `asdf which`.
 
 The completion is generated from `lyra completion zsh` into `functions/_lyra`, again
-whenever lyra is updated.
+whenever lyra or its path changes.
